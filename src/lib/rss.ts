@@ -9,7 +9,7 @@ export async function feed(lang: Lang, context: APIContext) {
   return rss({
     title: s.siteTitle,
     description: s.siteDescription,
-    site: new URL(withBase(lang === 'zh' ? '/' : '/en/'), context.site).href,
+    site: new URL(withBase(lang === 'en' ? '/' : '/zh/'), context.site).href,
     items: posts.map((p) => ({
       title: p.data.title,
       description: p.data.description,

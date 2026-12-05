@@ -15,16 +15,14 @@ const s = t(lang);
 const story =
   lang === 'zh'
     ? [
-        '我是 KunKunRed，网上常用的 ID 是 RedHiwiK。',
-        '后端出身，在大厂做过服务端开发。现在在一家 AI 平台做全栈，从服务端到前端都会碰。',
-        '我是一个喜欢拥抱变化的人。技术更新得很快，我习惯第一时间去试新东西，好用的就留进自己的工作方式里。这几年 AI 发展得快，它也就成了我每天都在用的工具。',
-        '工作之外，我喜欢把想法做出来。现在是几款 App 和一些开源工具，以后也想试试做游戏。我从开源社区受益很多，所以自己做出来的东西，能开源的也会开源。这个站就是放这些东西、也放我自己的地方。',
+        '职业状态一句话：随时准备被 AI 大人替代。',
+        '总觉得这年头世界随时要按重启键，与其焦虑未来，不如拉着 AI 一起做点眼前用得上的东西。记账嫌麻烦、宠物成长想留档、交易管不住手、旧车票舍不得扔——都是些很小的生活切口，但顺手、有用、对我自己有意义，这就够了。',
+        '现在在做 App 和开源小工具，哪天手痒了说不定也去做个游戏。趁人类还有机会亲手折腾点什么，尽量多留点好玩的痕迹吧。',
       ]
     : [
-        "I'm KunKunRed, RedHiwiK in most places online.",
-        'I started out as a backend engineer at a big tech company. These days I work full-stack at an AI platform, touching everything from servers to front ends.',
-        'I like embracing change. Technology moves fast, and I tend to try new things early and keep the ones that earn a place in how I work. AI has moved fast these past few years, so it has become one of the tools I use every day.',
-        'Outside work I like turning ideas into real things. Right now that means a few apps and some open-source tools; games might be next. Open source has given me a lot, so whatever I can share, I share. This site is where those things live, and where I do too.',
+        'Career status, in one line: ready to be replaced by AI overlords.',
+        "It constantly feels like the world is one update away from resetting, so instead of worrying about the future, I'd rather team up with AI to build small things that fit real life. Bookkeeping I won't abandon, a pet journal, a trading discipline coach, old ticket stubs turned into photo memories — small everyday problems, made a little more handy and meaningful.",
+        'Right now that means iOS apps and open-source tools; maybe a game when the itch hits. While humans still get to tinker with things, might as well leave a few fun traces behind.',
       ];
 ---
 
@@ -36,7 +34,7 @@ const story =
       <div class="story">
         {story.map((p, i) => <p class="rise" style={`--i:${i + 2}`}>{p}</p>)}
       </div>
-      <div class="links rise" style="--i:6">
+      <div class="links rise" style="--i:5">
         {profile.links.map((l) => <a class="chip" href={l.url} target="_blank" rel="noopener"><SocialIcon platform={l.platform} size={16} />{l.label}</a>)}
       </div>
     </div>
@@ -67,7 +65,7 @@ const story =
   <section class="wrap-wide section">
     <header class="section-head" data-reveal>
       <div>
-        <div class="kicker">{s.stack}</div>
+        <div class="kicker">{s.tools}</div>
       </div>
     </header>
     <ul class="stack" data-reveal style="--d:1">

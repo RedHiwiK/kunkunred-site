@@ -62,9 +62,9 @@ const jsonLd = isHome
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
     <link rel="alternate" type="application/rss+xml" title={s.siteTitle} href={href(lang, '/rss.xml')} />
     <link rel="icon" href={withBase('/favicon.png')} type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />

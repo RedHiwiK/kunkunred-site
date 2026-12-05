@@ -3,26 +3,29 @@ export type Lang = 'zh' | 'en';
 export const ui = {
   zh: {
     siteTitle: 'KunKunRed',
-    siteDescription: 'KunKunRed，后端出身的全栈工程师。跟着技术往前走，把想法做成作品。',
+    siteDescription: 'KunKunRed，随时准备被 AI 大人替代的人类程序员。趁世界还没翻篇，用 AI 做点顺手、有用的生活小东西。',
     nav: { apps: '作品', writing: '随笔', about: '关于我' },
     langSwitch: 'EN',
     langSwitchLabel: 'Switch to English',
     themeLabel: '切换外观',
     eyebrow: 'Build the world with AI',
-    statement: '跟着技术往前走，\n把想法做成作品。',
-    bio: '你好，我是 KunKunRed。后端出身，在大厂写过服务端，现在在一家 AI 平台做全栈。我喜欢跟着技术往前走，有新东西就上手试试，这几年 AI 也自然成了日常工具。工作之外，我喜欢把想法做成东西：现在是 App 和工具，以后也许是游戏。做出来的工具，我会尽量开源，和大家一起用。',
+    statement: '趁世界还没被 AI 接管，\n先做点顺手的小东西。',
+    bio: '你好，我是困困红 KunKunRed，一个随时准备被 AI 大人替代的人类程序员。反正大伙都说 AI 时代世界很快就要翻篇了，不如趁现在还能敲两行字，拉着 AI 一起做点生活里真正用得上的东西——顺手、省心、对我自己有意义就行。现在是几个 iOS App 和开源小工具，以后说不定是游戏，谁知道呢。',
     ctaApps: '看看我的作品',
     ctaAbout: '关于我',
-    card: { role: '全栈工程师', exp: ['前大厂后端', '现 AI 平台全栈', '独立开发 4 款 iOS App'] },
+    card: {
+      role: '人类程序员（暂定）',
+      exp: ['随时准备被 AI 大人替代', '趁末日前用 AI 做点顺手的小东西', '已造出 4 款 iOS App 和若干工具'],
+    },
     appsTitle: '作品',
     appsLead: '工作之外做的东西。目前是四款上架 App Store 的 iOS App，不用注册账号，数据只在你自己的设备和 iCloud 里。',
     openTitle: '开源',
     openLead: '用了社区那么多开源项目，也想还一点回去。这些是做东西时顺手沉淀下来的工具。',
     aboutTitle: '关于我',
-    aboutLead: '后端出身的全栈，喜欢追新，一直在往前走。',
+    aboutLead: '没有宏大愿景，只是赶在被替代前，把日子过得顺手一点。',
     aboutMore: '更多关于我',
-    principles: '我做事的方式',
-    stack: '常用工具',
+    principles: '大概是这么活的',
+    tools: '常用工具',
     writingTitle: '随笔',
     writingLead: '关于技术、AI，以及把想法做出来的那些事。',
     writingMore: '全部随笔',
@@ -62,26 +65,29 @@ export const ui = {
   },
   en: {
     siteTitle: 'KunKunRed',
-    siteDescription: 'KunKunRed: a backend engineer turned full-stack, moving with the technology and turning ideas into things.',
+    siteDescription: 'KunKunRed: a human programmer ready to be replaced by AI overlords, making handy everyday apps and tools before the world resets.',
     nav: { apps: 'Apps', writing: 'Writing', about: 'About' },
     langSwitch: '中',
     langSwitchLabel: '切换到中文',
     themeLabel: 'Toggle appearance',
     eyebrow: 'Build the world with AI',
-    statement: 'Moving with the technology,\nturning ideas into things.',
-    bio: "Hi, I'm KunKunRed. I started out as a backend engineer at a big tech company and now work full-stack at an AI platform. I like moving with the technology: when something new shows up, I try it, and these days AI is simply part of my everyday toolkit. Outside work I like turning ideas into real things: apps and tools today, maybe games next. The tools I build, I try to open-source so others can use them too.",
+    statement: 'Before AI takes over the world,\nlet me build a few handy things.',
+    bio: "Hi, I'm KunKunRed — a human programmer ready to be replaced by our AI overlords at any moment. Since everyone says the world is about to end anyway, I'd rather team up with AI to build things that actually make daily life a bit nicer: useful, handy, and meaningful to me. Right now that's a few iOS apps and open-source tools; maybe games next, who knows.",
     ctaApps: 'See my apps',
     ctaAbout: 'About me',
-    card: { role: 'Full-stack engineer', exp: ['Ex big-tech backend engineer', 'Full-stack at an AI platform', 'Indie dev, 4 iOS apps'] },
+    card: {
+      role: 'Human programmer (for now)',
+      exp: ['Ready to be replaced by AI overlords', 'Making handy life tools before the apocalypse', '4 iOS apps and a few open-source tools'],
+    },
     appsTitle: 'Apps',
     appsLead: 'Things I make outside work. Right now that means four iOS apps on the App Store: no account needed, and your data stays on your own devices and iCloud.',
     openTitle: 'Open source',
     openLead: "I've built on a lot of open source, so I like giving some back. These are tools that came out of making things.",
     aboutTitle: 'About me',
-    aboutLead: 'A backend engineer turned full-stack who likes the new and keeps moving forward.',
+    aboutLead: 'No grand vision. Just making life a little handier before I get automated away.',
     aboutMore: 'More about me',
-    principles: 'How I work',
-    stack: 'Tools I use',
+    principles: 'How I roll',
+    tools: 'Tools I use',
     writingTitle: 'Writing',
     writingLead: 'On tech, AI, and the craft of turning ideas into things.',
     writingMore: 'All writing',
@@ -133,17 +139,17 @@ export function withBase(path: string) {
   return `${BASE}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-/** 给站内路径加语言前缀：zh 无前缀，en 加 /en */
+/** 给站内路径加语言前缀：en（默认）无前缀，zh 加 /zh */
 export function href(lang: Lang, path = '/') {
   const p = path.startsWith('/') ? path : `/${path}`;
-  return withBase(lang === 'zh' ? p : `/en${p === '/' ? '/' : p}`);
+  return withBase(lang === 'en' ? p : `/zh${p === '/' ? '/' : p}`);
 }
 
 /** 当前路径在另一种语言下的地址 */
 export function altHref(lang: Lang, pathname: string) {
   const p = pathname.startsWith(BASE) ? pathname.slice(BASE.length) || '/' : pathname;
-  if (lang === 'en') return withBase(p.replace(/^\/en(\/|$)/, '/') || '/');
-  return withBase(`/en${p}`);
+  if (lang === 'zh') return withBase(p.replace(/^\/zh(\/|$)/, '/') || '/');
+  return withBase(`/zh${p}`);
 }
 
 export function formatDate(date: Date, lang: Lang, style: 'short' | 'long' = 'long') {

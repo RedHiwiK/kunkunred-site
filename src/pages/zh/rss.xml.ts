@@ -1,4 +1,4 @@
 import type { APIContext } from 'astro';
 import { feed } from '../../lib/rss';
 
-export const GET = (context: APIContext) => feed('en', context);
+export const GET = (context: APIContext) => feed('zh', context);

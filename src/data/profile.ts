@@ -34,16 +34,16 @@ export const profile = {
 
 export const principles = {
   zh: [
-    { title: '拥抱变化', body: '技术一直在变，我也跟着变。新东西先上手试，好用就留下来，AI 就是这样走进我日常工作的。' },
-    { title: '全栈视角', body: '后端出身，现在从服务端一路写到界面。一个想法，我希望能自己从头做到尾。' },
-    { title: '好奇心驱动', body: '做 App、写工具，以后也想做游戏。不给自己设边界，觉得有意思就动手。' },
-    { title: '开源分享', body: '用了社区那么多开源项目，也想还一点回去。做出来的工具、踩过的坑，能开源的就开源。' },
+    { title: '随时交班', body: '职业规划基本等于没有，随时准备被 AI 大人替代。在那天真正到来之前，先把脏活累活都推给它干。' },
+    { title: '顺手就好', body: '不做什么改变世界的大平台，只做自己生活里真能用上的东西。省一步操作、少操一份心，就算没白写。' },
+    { title: '不留后患', body: '自己做的 App 不要求注册账号，工具尽量纯本地跑。万一明天哪朵云塌了，至少你手机里的数据还在。' },
+    { title: '顺路开源', body: '从开源社区蹭了这么多年，顺手沉淀下来的工具和踩过的坑，能开源就开源。世界毁灭前，多少留点痕迹。' },
   ],
   en: [
-    { title: 'Embrace change', body: 'Technology keeps changing, so I change with it. I try new things early and keep what works; that is how AI became part of my everyday work.' },
-    { title: 'Full-stack view', body: 'I started in the backend and now work all the way up to the interface. I like being able to take an idea from start to finish myself.' },
-    { title: 'Curiosity first', body: "Apps and tools today, games maybe next. I don't draw lines around what I build; if it's interesting, I start." },
-    { title: 'Open by default', body: "I've built on so much open source that I want to give some back. Tools I make and lessons I learn the hard way get shared whenever they can." },
+    { title: 'Ready to hand over', body: "Career plan? Basically waiting to be replaced by AI overlords. Until that day comes, I'm happily offloading all the boring work to them." },
+    { title: 'Handy over grand', body: 'Not here to build the next world-changing platform. Just things I actually want in my own life: one fewer tap, a little less friction, good enough for me.' },
+    { title: 'Survive the apocalypse', body: "My apps don't ask for an account, and my tools stay local whenever possible. If the cloud goes down tomorrow, at least your data is still yours." },
+    { title: 'Leave a trace', body: "I've lived off open source for years, so the tools I build and the pitfalls I hit get shared back. Might as well leave a few souvenirs before the end." },
   ],
 };
 
