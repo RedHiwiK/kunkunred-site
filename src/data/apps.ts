@@ -3,8 +3,10 @@ import vitaeIcon from '../assets/apps/vitae.png';
 import cutepetIcon from '../assets/apps/cutepet.png';
 import moonlogIcon from '../assets/apps/moonlog.png';
 import waystubIcon from '../assets/apps/waystub.png';
+import mekkuIcon from '../assets/apps/mekku.png';
+import yikeoIcon from '../assets/apps/yikeo.png';
 
-export type AppSlug = 'vitae' | 'cutepet' | 'moonlog' | 'waystub';
+export type AppSlug = 'vitae' | 'cutepet' | 'moonlog' | 'waystub' | 'mekku' | 'yikeo';
 
 type Localized = { zh: string; en: string };
 
@@ -15,10 +17,9 @@ export interface App {
   intro: Localized;
   highlights: { zh: string[]; en: string[] };
   icon: ImageMetadata;
-  appStoreId: string;
-  website?: string;
+  appStoreId?: string;
   platforms: string;
-  since: string;
+  since?: string;
 }
 
 export const apps: App[] = [
@@ -39,7 +40,6 @@ export const apps: App[] = [
     },
     icon: vitaeIcon,
     appStoreId: '6763250273',
-    website: 'https://apps.hiwik.cn/vitae/',
     platforms: 'iPhone',
     since: '2026-05',
   },
@@ -60,7 +60,6 @@ export const apps: App[] = [
     },
     icon: cutepetIcon,
     appStoreId: '6759037476',
-    website: 'https://apps.hiwik.cn/cutepet/',
     platforms: 'iPhone',
     since: '2026-03',
   },
@@ -81,7 +80,6 @@ export const apps: App[] = [
     },
     icon: moonlogIcon,
     appStoreId: '6758563196',
-    website: 'https://apps.hiwik.cn/moonlog/',
     platforms: 'iPhone',
     since: '2026-02',
   },
@@ -102,11 +100,48 @@ export const apps: App[] = [
     },
     icon: waystubIcon,
     appStoreId: '6820545030',
-    website: 'https://apps.hiwik.cn/waystub/',
     platforms: 'iPhone',
     since: '2026-11',
+  },
+  {
+    slug: 'mekku',
+    name: { zh: 'Mekku', en: 'Mekku' },
+    tagline: {
+      zh: '从照片里揭下贴纸，贴进今天的手账。',
+      en: 'Peel stickers from your photos and stick them in your journal.',
+    },
+    intro: {
+      zh: '早上贴一杯咖啡，写上几句话。傍晚再贴一束花，文字会自动绕开它。每张贴纸都能写故事、加标签。想把这一天寄给朋友，还可以只用贴纸做一张明信片。',
+      en: 'Start with a sticker of your morning coffee and a few lines. Add the flowers you bought on the way home and the words wrap around them. Give each sticker a story and a tag, or send a friend a postcard with just the stickers.',
+    },
+    highlights: {
+      zh: ['揭下照片主体或贴整张照片', '文字自动环绕贴纸', '按标签在贴纸墙回看', '用贴纸制作明信片'],
+      en: ['Cut out a subject or use the whole photo', 'Text wraps around stickers', 'Browse your sticker wall by tag', 'Turn stickers into postcards'],
+    },
+    icon: mekkuIcon,
+    platforms: 'iPhone',
+  },
+  {
+    slug: 'yikeo',
+    name: { zh: '一颗小事', en: 'Yikeo' },
+    tagline: {
+      zh: '把想记住的小事折成纸星，装进玻璃罐。',
+      en: 'Fold little memories into paper stars and keep them in a jar.',
+    },
+    intro: {
+      zh: '写一句话，画一只猫，或录下十秒钟的雨声。挑一张纸，顺着折痕折成星星，放进罐子。哪天想翻日记了，摇一摇罐子，抽一颗展开，听听那天的雨。',
+      en: 'Write a line, sketch a cat or record ten seconds of rain. Pick a sheet of paper, fold it into a star and drop it in the jar. Shake the jar another day, unfold a star and hear the rain again.',
+    },
+    highlights: {
+      zh: ['用文字、照片、涂鸦和声音记录', '摇一摇罐子，随机抽一颗', '按颜色、纸样或关键词查找', '把想放下的话揉成纸团扔掉'],
+      en: ['Save notes, photos, sketches and sounds', 'Shake the jar to draw a star', 'Find stars by color, pattern or keyword', 'Crumple and toss thoughts you want to let go'],
+    },
+    icon: yikeoIcon,
+    platforms: 'iPhone',
   },
 ];
 
 export const appBySlug = (slug: string) => apps.find((a) => a.slug === slug);
-export const appStoreUrl = (app: App) => `https://apps.apple.com/app/id${app.appStoreId}`;
+export const appStoreUrl = (app: App) => app.appStoreId ? `https://apps.apple.com/app/id${app.appStoreId}` : undefined;
+export const websiteUrl = (app: App, lang: keyof Localized) =>
+  `https://apps.hiwik.cn/${lang === 'en' ? 'en/' : ''}${app.slug}/`;

@@ -1,6 +1,6 @@
 ---
 import AppIcon from './AppIcon.astro';
-import { appStoreUrl, type App } from '../data/apps';
+import { appStoreUrl, websiteUrl, type App } from '../data/apps';
 import { t, href, type Lang } from '../i18n';
 
 interface Props {
@@ -11,8 +11,8 @@ interface Props {
 
 const { lang, app, index } = Astro.props;
 const s = t(lang);
+const store = appStoreUrl(app);
 const detailUrl = href(lang, `/apps/${app.slug}/`);
-const websiteUrl = app.website ?? detailUrl;
 ---
 
 <div class="reveal-box" data-reveal style={`--d:${index}`}>
@@ -30,8 +30,8 @@ const websiteUrl = app.website ?? detailUrl;
     </ul>
   </div>
   <div class="actions">
-    <a href={websiteUrl} class="more">{s.learnMore} <span aria-hidden="true">→</span></a>
-    <a href={appStoreUrl(app)} class="store" target="_blank" rel="noopener">{s.appStore} ↗</a>
+    <a href={websiteUrl(app, lang)} class="more">{s.learnMore} <span aria-hidden="true">→</span></a>
+    {store ? <a href={store} class="store" target="_blank" rel="noopener">{s.appStore} ↗</a> : <span class="mono">{s.comingSoon}</span>}
   </div>
 </article>
 </div>
